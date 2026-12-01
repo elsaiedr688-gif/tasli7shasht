@@ -1,8 +1,5 @@
-// حط الدومين بتاعك هنا لما تحدده (مثال: "https://yourdomain.com")
-// ولو سبته فاضي، هياخد قيمة NEXT_PUBLIC_SITE_URL أو يرجع لـ localhost وقت التطوير
 export const SITE_DOMAIN =
-  process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-
+  process.env.NEXT_PUBLIC_SITE_URL || "https://tasli7shasht.com";
 export function getCanonicalUrl(path: string = "/"): string {
   const cleanDomain = SITE_DOMAIN.replace(/\/+$/, "");
   const cleanPath = path.startsWith("/") ? path : `/${path}`;
