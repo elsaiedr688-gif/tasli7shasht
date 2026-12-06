@@ -5,6 +5,7 @@ import "./globals.css";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import FloatingWhatsApp from "../components/FloatingWhatsApp";
+import BackgroundVideo from "../components/BackgroundVideo";
 
 const cairo = Cairo({
   subsets: ["arabic", "latin"],
@@ -56,18 +57,11 @@ export default function RootLayout({
 
         {/* One shared background for every page (lives in the layout, so it
             keeps playing across navigations instead of reloading). */}
-        <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
-            poster="/hero-side.webp"
-            className="h-full w-full object-cover opacity-60 motion-reduce:hidden"
-          >
-            <source src="/hero-bg.mp4" type="video/mp4" />
-          </video>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_top,_#0c4a6e_0%,_#020617_60%)]"
+        >
+          <BackgroundVideo src="/hero-bg.mp4" />
           <div className="absolute inset-0 bg-gradient-to-b from-slate-950/70 via-slate-950/60 to-slate-950/85" />
         </div>
 

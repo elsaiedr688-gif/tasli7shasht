@@ -72,11 +72,12 @@ export default function Navbar() {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
         <Link href="/" onClick={closeAllMenus} className="flex items-center gap-3">
           <Image
-            src="/logo.jfif"
+            src="/logo.webp"
             alt={SITE_NAME}
             width={56}
             height={56}
             unoptimized
+            loading="eager"
             className="h-12 w-12 rounded-xl border border-white/10 bg-slate-100 object-contain p-1 sm:h-14 sm:w-14"
           />
           <div className="flex flex-col leading-tight">
@@ -184,7 +185,7 @@ export default function Navbar() {
               الرئيسية
             </Link>
 
-            <p className="px-4 pb-1 pt-3 text-xs font-bold text-slate-500">خدماتنا</p>
+            <p className="px-4 pb-1 pt-3 text-xs font-bold text-slate-400">خدماتنا</p>
             {SERVICES.map((service) => (
               <Link
                 key={service.href}

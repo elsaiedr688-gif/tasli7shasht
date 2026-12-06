@@ -24,7 +24,7 @@ export default function Footer() {
           <div className="space-y-4">
             <Link href="/" className="flex items-center gap-3">
               <Image
-                src="/logo.jfif"
+                src="/logo.webp"
                 alt={SITE_NAME}
                 width={56}
                 height={56}
@@ -33,10 +33,10 @@ export default function Footer() {
               />
               <div className="flex flex-col leading-tight">
                 <span className="text-lg font-extrabold text-white">{SITE_NAME}</span>
-                <span className="text-xs text-slate-400">{SITE_TAGLINE}</span>
+                <span className="text-xs text-slate-300">{SITE_TAGLINE}</span>
               </div>
             </Link>
-            <p className="text-sm leading-relaxed text-slate-400">
+            <p className="text-sm leading-relaxed text-slate-300">
               خدمات متكاملة في تصليح شاشات التلفزيون، تركيب الدش وضبط الإشارة،
               تركيب كاميرات المراقبة، واشتراكات IPTV بأسلوب واضح وتواصل مباشر.
             </p>
@@ -70,7 +70,7 @@ export default function Footer() {
 
           <div className="space-y-4">
             <h2 className="text-lg font-extrabold text-white">تواصل معنا</h2>
-            <p className="text-sm text-slate-400">
+            <p className="text-sm text-slate-300">
               يسعدنا استقبال استفساراتكم وحجز المواعيد عبر الهاتف أو واتساب:
             </p>
             <div className="space-y-3">
@@ -95,10 +95,10 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 space-y-2 border-t border-white/10 pt-6 text-center">
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-slate-300">
             شكرًا لزيارتكم موقعنا وثقتكم في خدماتنا — نسعد دائمًا بخدمتكم.
           </p>
-          <p className="text-xs text-slate-500 sm:text-sm">
+          <p className="text-xs text-slate-400 sm:text-sm">
             © جميع الحقوق محفوظة — تصميم وتطوير{" "}
             <a
               href={AGENCY_URL}

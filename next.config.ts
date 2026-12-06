@@ -4,6 +4,9 @@ const nextConfig: NextConfig = {
   /* config options here */
   experimental: {
     agentFeedback: true,
+    // Tailwind output is small (~8 KB), so inline it instead of a
+    // render-blocking <link> request.
+    inlineCss: true,
   },
   cacheComponents: true,
   partialPrefetching: true,
