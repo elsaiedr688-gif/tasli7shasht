@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { getCanonicalUrl } from "../../lib/site";
 
-const PAGE_TITLE = "تصليح شاشات التلفزيون LED وLCD وسمارت وفحص الأعطال";
+const PAGE_TITLE = "تصليح شاشات التلفزيون LED و LCD وسمارت وفحص الأعطال";
 const PAGE_DESCRIPTION =
-  "صيانة وتصليح شاشات التلفزيون LED وLCD وSmart ومعالجة أعطال الصورة والإضاءة والباور والصوت بسرعة ووضوح مع تواصل مباشر عبر واتساب أو الهاتف الآن.";
+  "صيانة وتصليح شاشات التلفزيون LED و LCD و Smart ومعالجة أعطال الصورة والإضاءة والباور والصوت بسرعة ووضوح مع تواصل مباشر عبر واتساب أو الهاتف الآن.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,

@@ -1,74 +1,53 @@
+import Image from "next/image";
 import Link from "next/link";
-
-const WHATSAPP_URL =
-  "https://wa.me/201028974974?text=" +
-  encodeURIComponent("مرحبًا، أرغب في الاستفسار عن خدماتكم.");
-
-const PHONE_URL = "tel:+201024856600";
+import {
+  LEGAL_LINKS,
+  NAV_LINKS,
+  PHONE_DISPLAY,
+  PHONE_HREF,
+  SERVICES,
+  SITE_NAME,
+  SITE_TAGLINE,
+  WHATSAPP_DISPLAY,
+  whatsappLink,
+} from "../lib/site";
 
 const AGENCY_URL = "https://uniquee-ws.com";
 
-const SERVICE_LINKS = [
-  { title: "تصليح شاشات", href: "/tv-repair" },
-  { title: "تركيب دش", href: "/dish-installation" },
-  { title: "تركيب كاميرات", href: "/cameras-installation" },
-  { title: "اشتراكات IPTV", href: "/iptv-subscriptions" },
-];
-
-const LEGAL_LINKS = [
-  { title: "سياسة الخصوصية", href: "/privacy-policy" },
-  { title: "شروط الضمان والاستخدام", href: "/warranty-terms" },
-  { title: "تواصل معنا", href: "/contact" },
-];
+const linkClass = "text-slate-300 transition hover:text-sky-300";
 
 export default function Footer() {
   return (
-    <footer
-      dir="rtl"
-      className="border-t border-slate-800 bg-slate-950 text-slate-300"
-    >
+    <footer className="border-t border-white/10 bg-slate-950 text-slate-300">
       <div className="mx-auto max-w-6xl px-4 py-12 md:py-14">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
-            <Link href="/" className="flex items-center gap-3.5">
-              <img
+            <Link href="/" className="flex items-center gap-3">
+              <Image
                 src="/logo.jfif"
-                alt="تصليح شاشات"
-                className="h-14 w-14 rounded-xl border border-slate-700 bg-slate-100 object-contain p-1"
+                alt={SITE_NAME}
+                width={56}
+                height={56}
+                unoptimized
+                className="h-14 w-14 rounded-xl border border-white/10 bg-slate-100 object-contain p-1"
               />
-              <div className="flex flex-col">
-                <span className="text-lg font-extrabold text-white">
-                  تصليح شاشات
-                </span>
-                <span className="text-xs text-slate-400">
-                  صيانة • دش • كاميرات • IPTV
-                </span>
+              <div className="flex flex-col leading-tight">
+                <span className="text-lg font-extrabold text-white">{SITE_NAME}</span>
+                <span className="text-xs text-slate-400">{SITE_TAGLINE}</span>
               </div>
             </Link>
-
-            <p className="text-sm leading-relaxed text-slate-400 sm:text-base">
+            <p className="text-sm leading-relaxed text-slate-400">
               خدمات متكاملة في تصليح شاشات التلفزيون، تركيب الدش وضبط الإشارة،
               تركيب كاميرات المراقبة، واشتراكات IPTV بأسلوب واضح وتواصل مباشر.
             </p>
           </div>
 
           <div className="space-y-4">
-            <h3 className="text-lg font-extrabold text-white">خدماتنا</h3>
+            <h2 className="text-lg font-extrabold text-white">خدماتنا</h2>
             <ul className="space-y-2.5 text-sm sm:text-base">
-              <li>
-                <Link
-                  href="/"
-                  className="text-slate-300 transition hover:text-sky-400"
-                >
-                  الصفحة الرئيسية
-                </Link>
-              </li>
-              {SERVICE_LINKS.map((item) => (
+              {SERVICES.map((item) => (
                 <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="text-slate-300 transition hover:text-sky-400"
-                  >
+                  <Link href={item.href} className={linkClass}>
                     {item.title}
                   </Link>
                 </li>
@@ -77,14 +56,11 @@ export default function Footer() {
           </div>
 
           <div className="space-y-4">
-            <h3 className="text-lg font-extrabold text-white">روابط مهمة</h3>
+            <h2 className="text-lg font-extrabold text-white">روابط مهمة</h2>
             <ul className="space-y-2.5 text-sm sm:text-base">
-              {LEGAL_LINKS.map((item) => (
+              {[...NAV_LINKS, ...LEGAL_LINKS].map((item) => (
                 <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="text-slate-300 transition hover:text-sky-400"
-                  >
+                  <Link href={item.href} className={linkClass}>
                     {item.title}
                   </Link>
                 </li>
@@ -93,40 +69,37 @@ export default function Footer() {
           </div>
 
           <div className="space-y-4">
-            <h3 className="text-lg font-extrabold text-white">تواصل معنا</h3>
-            <p className="text-sm text-slate-400 sm:text-base">
+            <h2 className="text-lg font-extrabold text-white">تواصل معنا</h2>
+            <p className="text-sm text-slate-400">
               يسعدنا استقبال استفساراتكم وحجز المواعيد عبر الهاتف أو واتساب:
             </p>
-
-            <div className="space-y-3 pt-1">
+            <div className="space-y-3">
               <a
-                href={WHATSAPP_URL}
+                href={whatsappLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm font-bold text-emerald-300 transition hover:bg-emerald-500/20 sm:text-base"
+                className="flex items-center justify-between rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm font-bold text-emerald-300 transition hover:bg-emerald-500/20"
               >
-                <span>واتساب مباشر</span>
-                <span dir="ltr">01028974974</span>
+                <span>واتساب</span>
+                <span dir="ltr">{WHATSAPP_DISPLAY}</span>
               </a>
-
               <a
-                href={PHONE_URL}
-                className="flex items-center justify-between rounded-xl border border-sky-500/30 bg-sky-500/10 px-4 py-3 text-sm font-bold text-sky-300 transition hover:bg-sky-500/20 sm:text-base"
+                href={PHONE_HREF}
+                className="flex items-center justify-between rounded-xl border border-sky-500/30 bg-sky-500/10 px-4 py-3 text-sm font-bold text-sky-300 transition hover:bg-sky-500/20"
               >
                 <span>اتصال هاتفي</span>
-                <span dir="ltr">01024856600</span>
+                <span dir="ltr">{PHONE_DISPLAY}</span>
               </a>
             </div>
           </div>
         </div>
 
-        <div className="mt-10 space-y-2.5 border-t border-slate-800/80 pt-6 text-center">
-          <p className="text-sm font-medium text-slate-400 sm:text-base">
-            شكرًا لزيارتكم موقعنا وثقتكم في خدماتنا — نسعد دائمًا بخدمتكم وتلبية
-            احتياجاتكم بأعلى جودة.
+        <div className="mt-10 space-y-2 border-t border-white/10 pt-6 text-center">
+          <p className="text-sm text-slate-400">
+            شكرًا لزيارتكم موقعنا وثقتكم في خدماتنا — نسعد دائمًا بخدمتكم.
           </p>
-          <p className="text-xs text-slate-400 sm:text-sm">
-            جميع الحقوق محفوظة لشركة{" "}
+          <p className="text-xs text-slate-500 sm:text-sm">
+            © جميع الحقوق محفوظة — تصميم وتطوير{" "}
             <a
               href={AGENCY_URL}
               target="_blank"

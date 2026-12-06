@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { getCanonicalUrl } from "../../lib/site";
 
-const PAGE_TITLE = "من نحن | صيانة شاشات ودش وكاميرات وIPTV";
+const PAGE_TITLE = "من نحن | صيانة شاشات ودش وكاميرات و IPTV";
 const PAGE_DESCRIPTION =
-  "تعرف على فريقنا ومنهجيتنا في صيانة الشاشات وتركيب الدش وكاميرات المراقبة وIPTV وأعمالنا السابقة وتواصل معنا مباشرة عبر واتساب أو الهاتف.";
+  "تعرف على فريقنا ومنهجيتنا في صيانة الشاشات وتركيب الدش وكاميرات المراقبة و IPTV وأعمالنا السابقة وتواصل معنا مباشرة عبر واتساب أو الهاتف.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
